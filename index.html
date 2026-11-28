@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>StageFront Events</title>
+</head>
+<body style="font-family: Arial; background: #0f172a; color: white; padding: 30px;">
+  <h1>StageFront Events</h1>
+  <p>Event Ticketing & Seat Capacity System</p>
+  <hr/>
+  <h3>Concert Event</h3>
+  <p>Available Seats: <span id="seats">20</span></p>
+  <button onclick="book()" style="padding: 10px 20px; font-size: 16px; cursor: pointer;">Book Ticket</button>
+  <p id="msg" style="color: #4ade80; margin-top: 15px;"></p>
+
+  <script>
+    let seats = 20;
+    function book() {
+      if (seats > 0) {
+        seats--;
+        document.getElementById("seats").innerText = seats;
+        document.getElementById("msg").innerText = "Ticket booked! Remaining seats: " + seats;
+      } else {
+        document.getElementById("msg").innerText = "Sold Out!";
+      }
+    }
+  </script>
+</body>
+</html>
